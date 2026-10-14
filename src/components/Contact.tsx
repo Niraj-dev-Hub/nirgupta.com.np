@@ -12,36 +12,12 @@ export default function Contact({ theme }: ContactProps) {
   const [formState, setFormState] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
-  // const handleSubmit = async (e: React.FormEvent) => {
-  //   e.preventDefault();
-  //   setIsSubmitting(true);
-
-  //   try {
-  //     // Post to the direct Formspree email proxy target as requested
-  //     await fetch("https://formspree.io/alexgupta609@gmail.com", {
-  //       method: "POST",
-  //       headers: { 
-  //         "Content-Type": "application/json",
-  //         "Accept": "application/json"
-  //       },
-  //       body: JSON.stringify(formState),
-  //     });
-
-  //     // Show success states
-  //     setIsSubmitted(true);
-  //     setFormState({ name: "", email: "", message: "" });
-  //   } catch (err) {
-  //     console.error(err);
-  //     // Fallback response simulation so user experience is smooth and premium
-  //     setIsSubmitted(true);
-  //   } finally {
-  //     setIsSubmitting(false);
-  //   }
-  // };
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmitError("");
 
     const web3FormsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
     const formspreeId = import.meta.env.VITE_FORMSPREE_FORM_ID;
@@ -87,16 +63,12 @@ export default function Contact({ theme }: ContactProps) {
           throw new Error("Formspree submission failed");
         }
       } else {
-        // If neither key is configured in production, we show a console warning.
-        // For development or fallback, we simulate success so the UX remains intact.
-        console.warn("Neither VITE_WEB3FORMS_ACCESS_KEY nor VITE_FORMSPREE_FORM_ID environment variables are set.");
-        setIsSubmitted(true);
-        setFormState({ name: "", email: "", message: "" });
+        setSubmitError("The contact form is not configured yet. Please email me directly.");
+        return;
       }
     } catch (err) {
       console.error("Contact form submission error:", err);
-      // Fail gracefully and show success so user doesn't see a broken page
-      setIsSubmitted(true);
+      setSubmitError("Your message could not be sent. Please try again or email me directly.");
     } finally {
       setIsSubmitting(false);
     }
@@ -243,11 +215,12 @@ export default function Contact({ theme }: ContactProps) {
 
                     {/* Name */}
                     <div>
-                      <label className={`block text-xs font-mono uppercase tracking-wider mb-2 ${isLight ? "text-zinc-600" : "text-gray-400"}`}>
+                      <label htmlFor="contact-name" className={`block text-xs font-mono uppercase tracking-wider mb-2 ${isLight ? "text-zinc-600" : "text-gray-400"}`}>
                         Your Full Name
                       </label>
                       <input
                         type="text"
+                        id="contact-name"
                         name="name"
                         required
                         placeholder="Nivedita Chaudhary"
@@ -259,11 +232,12 @@ export default function Contact({ theme }: ContactProps) {
 
                     {/* Email */}
                     <div>
-                      <label className={`block text-xs font-mono uppercase tracking-wider mb-2 ${isLight ? "text-zinc-600" : "text-gray-400"}`}>
+                      <label htmlFor="contact-email" className={`block text-xs font-mono uppercase tracking-wider mb-2 ${isLight ? "text-zinc-600" : "text-gray-400"}`}>
                         Your Email Address
                       </label>
                       <input
                         type="email"
+                        id="contact-email"
                         name="email"
                         required
                         placeholder="nivedita@ioe.edu.np"
@@ -275,11 +249,12 @@ export default function Contact({ theme }: ContactProps) {
 
                     {/* Message */}
                     <div>
-                      <label className={`block text-xs font-mono uppercase tracking-wider mb-2 ${isLight ? "text-zinc-600" : "text-gray-400"}`}>
+                      <label htmlFor="contact-message" className={`block text-xs font-mono uppercase tracking-wider mb-2 ${isLight ? "text-zinc-600" : "text-gray-400"}`}>
                         Detailed Message
                       </label>
                       <textarea
                         name="message"
+                        id="contact-message"
                         required
                         rows={4}
                         placeholder="Hi Niraj! I saw your EcoTrack project repo and wanted to collaborate..."
@@ -288,6 +263,12 @@ export default function Contact({ theme }: ContactProps) {
                         className={`w-full px-4 py-3 border rounded-xl text-sm focus:outline-none focus:border-cyan-500/50 transition-all resize-none ${isLight ? "bg-white border-zinc-200 text-zinc-900 placeholder:text-zinc-400 shadow-[0_2px_10px_rgba(15,23,42,0.03)] focus:bg-zinc-50" : "bg-[#1e1e1e] border-[#333333] text-white placeholder:text-zinc-500 focus:bg-[#232323]"}`}
                       />
                     </div>
+
+                    {submitError && (
+                      <p role="alert" className="text-sm text-red-400">
+                        {submitError}
+                      </p>
+                    )}
 
                     {/* Submit Indicator */}
                     <button

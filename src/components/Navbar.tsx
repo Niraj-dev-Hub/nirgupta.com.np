@@ -46,9 +46,9 @@ export default function Navbar({ activeSection, theme, onToggleTheme }: NavbarPr
       id="navbar-container"
       className="fixed top-0 left-0 w-full z-50 pt-4 px-3 sm:px-4"
     >
-      <div className="flex items-center justify-center gap-2 sm:gap-3 max-w-[92rem] mx-auto">
+      <div className="flex w-full items-center justify-center gap-2 sm:gap-3 max-w-[92rem] mx-auto">
         <div
-          className={`nav-pill flex items-center justify-between gap-3 sm:gap-6 w-full max-w-5xl h-[72px] pl-5 sm:pl-8 pr-2 sm:pr-2.5 rounded-full border backdrop-blur-[14px] ${
+          className={`nav-pill flex min-w-0 flex-1 items-center justify-between gap-2 sm:gap-6 max-w-5xl h-[72px] pl-5 sm:pl-8 pr-2 sm:pr-2.5 rounded-full border backdrop-blur-[14px] ${
             isLight
               ? "bg-white/75 border-black/10 text-zinc-900 shadow-[0_4px_18px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.8)]"
               : "bg-[oklch(0.28_0_0_/_0.72)] border-white/13 text-white shadow-[0_4px_18px_rgba(0,0,0,0.07),inset_0_1px_0_rgba(255,255,255,0.2)]"
@@ -62,7 +62,7 @@ export default function Navbar({ activeSection, theme, onToggleTheme }: NavbarPr
           >
             <Terminal className="w-5 h-5 text-[#4B8FEA] group-hover:rotate-12 transition-transform" />
             <span
-              className={`text-[15px] tracking-[0.08em] ${
+              className={`max-[360px]:hidden text-[15px] tracking-[0.08em] ${
                 isLight ? "text-zinc-900" : "text-white"
               }`}
             >
@@ -114,7 +114,7 @@ export default function Navbar({ activeSection, theme, onToggleTheme }: NavbarPr
               id="nav-link-projects"
               type="button"
               onClick={() => handleLinkClick("projects")}
-              className={`h-12 inline-flex items-center justify-center px-6 sm:px-8 rounded-full text-[15px] font-semibold text-white shadow-[0_2px_6px_rgba(0,0,0,0.2)] relative ${
+              className={`h-12 inline-flex items-center justify-center px-3 sm:px-8 rounded-full text-[15px] font-semibold text-white shadow-[0_2px_6px_rgba(0,0,0,0.2)] relative ${
                 isWorkActive
                   ? "bg-gradient-to-b from-[#4B8FEA] to-[#2B6CB0] nav-underline-active"
                   : "bg-gradient-to-b from-[#4B8FEA] to-[#2B6CB0] hover:from-[#5a9af0] hover:to-[#3a7bc4]"
@@ -142,7 +142,7 @@ export default function Navbar({ activeSection, theme, onToggleTheme }: NavbarPr
           type="button"
           onClick={onToggleTheme}
           aria-label={isLight ? "Switch to dark theme" : "Switch to light theme"}
-          className={`h-[72px] w-[72px] shrink-0 rounded-full border grid place-items-center backdrop-blur-[14px] transition-colors ${
+          className={`h-12 w-12 sm:h-[72px] sm:w-[72px] shrink-0 rounded-full border grid place-items-center backdrop-blur-[14px] transition-colors ${
             isLight
               ? "bg-white/75 border-black/10 text-zinc-600 hover:text-zinc-900 shadow-[0_4px_18px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.8)]"
               : "bg-[oklch(0.28_0_0_/_0.72)] border-white/13 text-zinc-400 hover:text-white shadow-[0_4px_18px_rgba(0,0,0,0.07),inset_0_1px_0_rgba(255,255,255,0.2)]"

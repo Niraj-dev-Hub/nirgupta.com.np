@@ -3,6 +3,8 @@ export interface Project {
   description: string;
   tags: string[];
   githubUrl: string;
+  liveUrl?: string;
+  imageUrl: string;
   featured?: boolean;
 }
 
@@ -37,7 +39,7 @@ export const TYPING_WORDS = [
   "DSA with Java",
   "Full Stack Web",
   "MERN Stack Developer",
-  "Software Engineer"
+  "React Developer",
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
@@ -69,44 +71,60 @@ export const SKILL_GROUPS: SkillGroup[] = [
 ];
 
 export const PROJECTS: Project[] = [
-   {
-    title: "Zerodha Clone",
-    description: "A structural clone of the Zerodha trading platform, showcasing responsive listings, custom dashboards, and advanced filters.",
-    tags: ["React", "MERN Stack", "Bootstrap"],
-    githubUrl: "https://zerodha-frontd.vercel.app/",
+  {
+    title: "Orvix-AI",
+    description: "An AI chat application built with a focus on a clean, responsive user experience.",
+    tags: ["React", "MERN Stack", "API"],
+    githubUrl: "https://github.com/Niraj-dev-Hub/Orvix",
+    liveUrl: "https://orvix-sigma.vercel.app",
+    imageUrl: "/images/orvix.png",
     featured: true,
   },
   {
-    title: "EcoTrack-Nepal",
-    description: "An environmental tracking initiative for Nepal, assisting users in tracking carbon footprints, eco-friendly pathways, or local environment stats. Currently actively developed.",
-    tags: ["React", "Tailwind CSS", "Climate Tech"],
-    githubUrl: "https://github.com/Niraj-dev-Hub/EcoTrack-Nepal",
-    featured: false,
-  },
- 
-  {
-    title: "Nir-game-Hub",
-    description: "An interactive hub compiling lightweight browser-based arcade, puzzle, and custom interactive games developed in JavaScript.",
-    tags: ["HTML5", "Vanilla JS", "Tailwind CSS", "Canvas"],
-    githubUrl: "https://github.com/Niraj-dev-Hub/Nir-game-Hub",
-  },
-  {
-    title: "Ausadhi",
-    description: "A hyper-local platform that enables citizens to discover medicine availability in nearby pharmacies while helping pharmacy owners manage their inventory digitally.",
-    tags: ["MERN Stack", "JWT, Bcrypt", "Axios", "Vite"],
-    githubUrl: "https://github.com/anandksri/Ausadhi",
-  },
-  {
-    title: "Spotify Clone",
-    description: "A visually styled clone of Spotify's Web Player showcasing responsive listings, custom audio dashboard controls, and sidebars.",
-    tags: ["React", "Tailwind CSS", "Lucide Icons", "Audio API"],
-    githubUrl: "https://github.com/Niraj-dev-Hub/Spotify",
+    title: "Zerodha Clone",
+    description: "A structural clone of the Zerodha trading platform, showcasing responsive listings, custom dashboards, and advanced filters.",
+    tags: ["React", "MERN Stack", "Bootstrap"],
+    githubUrl: "https://github.com/Niraj-dev-Hub/ZERODHA",
+    liveUrl: "https://zerodha-frontd.vercel.app/",
+    imageUrl: "/images/zerodha.png",
   },
   {
     title: "Airbnb Clone",
     description: "A structural clone of the Airbnb rental marketplace representing detailed card layouts, reservation portals, and advanced filters.",
     tags: ["React", "Tailwind CSS", "Mock Backend"],
     githubUrl: "https://github.com/Niraj-dev-Hub/Airbnb",
+    liveUrl: "https://airbnb-full.vercel.app/",
+    imageUrl: "/images/airbnb.png",
+  },
+  {
+    title: "EcoTrack-Nepal",
+    description: "An environmental tracking initiative for Nepal, assisting users in tracking carbon footprints, eco-friendly pathways, or local environment stats.",
+    tags: ["React", "Tailwind CSS", "Climate Tech"],
+    githubUrl: "https://github.com/Niraj-dev-Hub/EcoTrack-Nepal",
+    imageUrl: "/images/eco.png",
+    featured: false,
+  },
+  {
+    title: "Nir-game-Hub",
+    description: "An interactive hub compiling lightweight browser-based arcade, puzzle, and custom interactive games developed in JavaScript.",
+    tags: ["HTML5", "Vanilla JS", "Tailwind CSS", "Canvas"],
+    githubUrl: "https://github.com/Niraj-dev-Hub/Nir-game-Hub",
+    liveUrl: "https://niraj-dev-hub.github.io/Nir-game-Hub/",
+    imageUrl: "/images/game.png",
+  },
+  {
+    title: "Ausadhi",
+    description: "A hyper-local platform that enables citizens to discover medicine availability in nearby pharmacies while helping pharmacy owners manage their inventory digitally.",
+    tags: ["MERN Stack", "JWT, Bcrypt", "Axios", "Vite"],
+    githubUrl: "https://github.com/anandksri/Ausadhi",
+    imageUrl: "/images/ausadhi.png",
+  },
+  {
+    title: "Spotify Clone",
+    description: "A visually styled clone of Spotify's Web Player showcasing responsive listings, custom audio dashboard controls, and sidebars.",
+    tags: ["React", "Tailwind CSS", "Lucide Icons", "Audio API"],
+    githubUrl: "https://github.com/Niraj-dev-Hub/Spotify",
+    imageUrl: "/images/spotify.png",
   },
 ];
 
