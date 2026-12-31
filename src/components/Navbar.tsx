@@ -7,6 +7,7 @@ interface NavbarProps {
   onToggleTheme: () => void;
 }
 
+
 export default function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const isLight = theme === "light";
@@ -99,7 +100,7 @@ export default function Navbar({ activeSection, theme, onToggleTheme }: NavbarPr
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <a
               id="nav-link-resume"
-              href="/Resume.pdf"
+              href="/Niraj_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className={`hidden sm:inline-flex h-12 items-center justify-center px-6 sm:px-8 rounded-full text-[15px] font-semibold border backdrop-blur-[14px] transition-colors ${

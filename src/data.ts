@@ -45,7 +45,7 @@ export const TYPING_WORDS = [
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     category: "Languages",
-    skills: ["Java", "C", "Python", "JavaScript", "HTML", "CSS"],
+    skills: ["Java", "C","C++", "Python", "JavaScript", "HTML", "CSS"],
     icon: "code",
   },
   {
@@ -55,12 +55,12 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     category: "Backend",
-    skills: ["Node.js", "Express.js", "MongoDB (basics)"],
+    skills: ["Node.js", "Express.js", "MongoDB", "SQL", ""],
     icon: "database",
   },
   {
     category: "Tools",
-    skills: ["VS Code", "IntelliJ", "Git", "GitHub", "WordPress", "AI Tools"],
+    skills: ["VS Code", "IntelliJ", "Docker", "CI/CD Pipeline", "Kubernets", "Git", "GitHub", "WordPress", "AI Tools"],
     icon: "wrench",
   },
   {

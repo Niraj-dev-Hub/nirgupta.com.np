@@ -19,8 +19,19 @@ export default function Contact({ theme }: ContactProps) {
     setIsSubmitting(true);
     setSubmitError("");
 
+    const name = formState.name.trim();
+    const email = formState.email.trim();
+    const message = formState.message.trim();
+
+    if (!name || !email || !message) {
+      setSubmitError("Please fill in all fields before sending your message.");
+      setIsSubmitting(false);
+      return;
+    }
+
     const web3FormsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
     const formspreeId = import.meta.env.VITE_FORMSPREE_FORM_ID;
+    const submittedForm = { name, email, message };
 
     try {
       if (web3FormsKey) {
@@ -33,9 +44,9 @@ export default function Contact({ theme }: ContactProps) {
           },
           body: JSON.stringify({
             access_key: web3FormsKey,
-            name: formState.name,
-            email: formState.email,
-            message: formState.message,
+            name,
+            email,
+            message,
             subject: "New Contact Form Submission - Portfolio"
           })
         });
@@ -54,7 +65,7 @@ export default function Contact({ theme }: ContactProps) {
             "Content-Type": "application/json",
             "Accept": "application/json"
           },
-          body: JSON.stringify(formState)
+          body: JSON.stringify(submittedForm)
         });
         if (response.ok) {
           setIsSubmitted(true);
@@ -63,8 +74,30 @@ export default function Contact({ theme }: ContactProps) {
           throw new Error("Formspree submission failed");
         }
       } else {
-        setSubmitError("The contact form is not configured yet. Please email me directly.");
-        return;
+        // FormSubmit provides a no-secret fallback for static portfolio sites.
+        // First-time delivery requires confirmation of the recipient email.
+        const response = await fetch("https://formsubmit.co/ajax/alexgupta609@gmail.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            message,
+            _subject: "New Contact Form Submission - Portfolio",
+            _template: "table",
+            _captcha: "false"
+          })
+        });
+        const result = await response.json();
+        if (response.ok && result.success !== false) {
+          setIsSubmitted(true);
+          setFormState({ name: "", email: "", message: "" });
+        } else {
+          throw new Error(result.message || "FormSubmit submission failed");
+        }
       }
     } catch (err) {
       console.error("Contact form submission error:", err);
@@ -193,7 +226,7 @@ export default function Contact({ theme }: ContactProps) {
                       Message Dispatched!
                     </h3>
                     <p className={`text-sm max-w-sm mx-auto leading-relaxed ${isLight ? "text-zinc-700" : "text-gray-400"}`}>
-                      Thank you! Your message has been sent. It has been transmitted to alexgupta609@gmail.com via {import.meta.env.VITE_FORMSPREE_FORM_ID ? "Formspree" : import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ? "Web3Forms" : "API"}. I'll review and respond as soon as possible.
+                      Thank you! Your message has been sent to alexgupta609@gmail.com. I'll review and respond as soon as possible.
                     </p>
                     <button
                       id="reset-form-success"
@@ -222,8 +255,9 @@ export default function Contact({ theme }: ContactProps) {
                         type="text"
                         id="contact-name"
                         name="name"
+                        autoComplete="name"
                         required
-                        placeholder="Nivedita Chaudhary"
+                        placeholder="Alex Gupta"
                         value={formState.name}
                         onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                         className={`w-full px-4 py-3 border rounded-xl text-sm focus:outline-none focus:border-cyan-500/50 transition-all ${isLight ? "bg-white border-zinc-200 text-zinc-900 placeholder:text-zinc-400 shadow-[0_2px_10px_rgba(15,23,42,0.03)] focus:bg-zinc-50" : "bg-[#1e1e1e] border-[#333333] text-white placeholder:text-zinc-500 focus:bg-[#232323]"}`}
@@ -239,8 +273,9 @@ export default function Contact({ theme }: ContactProps) {
                         type="email"
                         id="contact-email"
                         name="email"
+                        autoComplete="email"
                         required
-                        placeholder="nivedita@ioe.edu.np"
+                        placeholder="alex@example.com"
                         value={formState.email}
                         onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                         className={`w-full px-4 py-3 border rounded-xl text-sm focus:outline-none focus:border-cyan-500/50 transition-all ${isLight ? "bg-white border-zinc-200 text-zinc-900 placeholder:text-zinc-400 shadow-[0_2px_10px_rgba(15,23,42,0.03)] focus:bg-zinc-50" : "bg-[#1e1e1e] border-[#333333] text-white placeholder:text-zinc-500 focus:bg-[#232323]"}`}
@@ -257,7 +292,7 @@ export default function Contact({ theme }: ContactProps) {
                         id="contact-message"
                         required
                         rows={4}
-                        placeholder="Hi Niraj! I saw your EcoTrack project repo and wanted to collaborate..."
+                        placeholder="Hi Niraj! I saw your Orvix-A project repo and wanted to collaborate..."
                         value={formState.message}
                         onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                         className={`w-full px-4 py-3 border rounded-xl text-sm focus:outline-none focus:border-cyan-500/50 transition-all resize-none ${isLight ? "bg-white border-zinc-200 text-zinc-900 placeholder:text-zinc-400 shadow-[0_2px_10px_rgba(15,23,42,0.03)] focus:bg-zinc-50" : "bg-[#1e1e1e] border-[#333333] text-white placeholder:text-zinc-500 focus:bg-[#232323]"}`}
